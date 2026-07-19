@@ -85,11 +85,11 @@ Government feeds don't cover most private car parks (mall/building operators). `
 
 - Each lot needs `park_Id`, `name`/`displayAddress` (`{zh, en}`), `latitude`/`longitude`, and a `privateCar.hourlyCharges` array of `{ weekdays, periodStart, periodEnd, price }` bands.
 - `weekdays` accepts `MON`..`SUN` plus `PH` (Hong Kong general holiday — see `data/holidays.json`, which needs a yearly refresh from [gov.hk](https://www.gov.hk/en/about/abouthk/holiday/)). A lot without a `PH` band simply falls back to its `SAT`/`SUN` band on public holidays.
-- Set `verified: false` (and a `source` note) until the tariff has been checked against an on-site sign or the operator's own listing — the app shows an "unverified" warning on unverified lots so drivers know to double-check before relying on it.
-- The lots shipped in the repo today are **placeholder examples** (`verified: false`) meant to demonstrate the schema, not real tariffs — replace them with verified data before relying on this feature.
+- Set `verified: false` (and a `source` note) until the tariff has been checked against an on-site sign or the operator's own listing — the app shows a "From public listings · confirm on-site" note on unverified lots so drivers know to double-check before relying on it.
+- The repo currently ships **7 real major mall car parks** (Times Square, Langham Place, Festival Walk, IFC Mall, Elements, Pacific Place, apm) with weekday / weekend / public-holiday hourly rates sourced from the operators' parking pages and public parking directories (ParkDuck / Parkopedia) in July 2026. They are all `verified: false` because the figures came from published listings rather than a direct on-site check — **confirm and set `verified: true` (with a `lastVerified` date) before treating them as authoritative**, and add more lots the same way.
 - To crowdsource entries from a spreadsheet: export a Google Sheet to CSV with the columns documented at the top of `scripts/csv-to-json.js`, then run `node scripts/csv-to-json.js in.csv data/private-carparks.json`.
 
-Lots with no live vacancy feed render as a dashed ring showing the current rate instead of a vacancy count, so "no data" and "definitely full" aren't visually confused.
+When a car park is tapped, the popup shows the **current hourly rate** as a headline plus the **full weekday / weekend / public-holiday rate table**, with the band in effect right now highlighted. This applies to both government-fed car parks (which carry pricing in the API) and the private lots above. Lots with no live vacancy feed render as a dashed ring showing the current rate instead of a vacancy count, so "no data" and "definitely full" aren't visually confused.
 
 ---
 
