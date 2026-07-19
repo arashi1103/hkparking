@@ -1,10 +1,10 @@
-const CACHE = 'hk-parking-v5';
+const CACHE = 'hk-parking-v6';
 const STATIC = [
   './',
   './index.html',
   './manifest.json',
   './data/private-carparks.json',
-  './data/scraped-carparks.json',
+  './data/parkingl-carparks.json',
   './data/holidays.json',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
