@@ -1,8 +1,10 @@
-const CACHE = 'hk-parking-v3';
+const CACHE = 'hk-parking-v4';
 const STATIC = [
-  '/',
-  '/index.html',
-  '/manifest.json',
+  './',
+  './index.html',
+  './manifest.json',
+  './data/private-carparks.json',
+  './data/holidays.json',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
   'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
@@ -14,6 +16,7 @@ const LIVE_DOMAINS = [
   'resource.data.one.gov.hk',
   'portal.csdi.gov.hk',
   'data.gov.hk',
+  'als.ogcio.gov.hk',
 ];
 
 // Install: cache static shell
