@@ -1,80 +1,135 @@
 [
   {
-    "_comment": "SEED / EXAMPLE DATA. verified:false entries have not been checked against an on-site tariff board and MUST be confirmed before being trusted. Add real lots via the same schema — see README 'Private car park data' section. weekdays accepts MON..SUN plus 'PH' (Hong Kong general holiday, see data/holidays.json); a lot without a 'PH' band falls back to its SAT/SUN band on public holidays.",
-    "park_Id": "pv-example-001",
-    "name": { "zh": "示例：中環某商廈停車場", "en": "Example: Central Commercial Building Car Park" },
-    "displayAddress": { "zh": "中環雲咸街（示例地址）", "en": "Wyndham Street, Central (example address)" },
-    "latitude": 22.2810,
-    "longitude": 114.1550,
-    "isPrivate": true,
-    "verified": false,
-    "source": "placeholder — needs on-site tariff verification",
-    "lastVerified": null,
-    "facilities": ["disabilities"],
-    "heightLimits": [{ "height": 1.9 }],
-    "privateCar": {
-      "hourlyCharges": [
-        { "weekdays": ["MON","TUE","WED","THU","FRI"], "periodStart": "07:00", "periodEnd": "19:00", "price": 35 },
-        { "weekdays": ["MON","TUE","WED","THU","FRI"], "periodStart": "19:00", "periodEnd": "07:00", "price": 20 },
-        { "weekdays": ["SAT","SUN"], "periodStart": "00:00", "periodEnd": "00:00", "price": 30 },
-        { "weekdays": ["PH"], "periodStart": "00:00", "periodEnd": "00:00", "price": 30 }
-      ]
-    }
+    "_comment": "Real HK mall/private car parks NOT in the government vacancy feed. Hourly rates were sourced from operator parking pages and public parking directories (ParkDuck / Parkopedia) via web search in July 2026, and are marked verified:false — they are subject to change and should be confirmed against the on-site tariff board or the operator's own page (see each lot's 'source'). weekdays accepts MON..SUN plus 'PH' (Hong Kong general holiday, see data/holidays.json); a lot with no 'PH' band falls back to its weekday band on public holidays. Coordinates are approximate mall/entrance locations. See README 'Private car park data'."
   },
   {
-    "park_Id": "pv-example-002",
-    "name": { "zh": "示例：銅鑼灣商場停車場", "en": "Example: Causeway Bay Mall Car Park" },
-    "displayAddress": { "zh": "銅鑼灣（示例地址）", "en": "Causeway Bay (example address)" },
-    "latitude": 22.2800,
-    "longitude": 114.1850,
+    "park_Id": "pv-times-square",
+    "name": { "zh": "時代廣場停車場", "en": "Times Square Car Park" },
+    "displayAddress": { "zh": "銅鑼灣勿地臣街1號", "en": "1 Matheson Street, Causeway Bay" },
+    "latitude": 22.2783,
+    "longitude": 114.1818,
     "isPrivate": true,
     "verified": false,
-    "source": "placeholder — needs on-site tariff verification",
+    "source": "timessquare.com.hk/parking (web, Jul 2026)",
     "lastVerified": null,
-    "facilities": ["evCharger"],
+    "facilities": [],
     "heightLimits": [{ "height": 2.0 }],
     "privateCar": {
       "hourlyCharges": [
-        { "weekdays": ["MON","TUE","WED","THU","FRI"], "periodStart": "00:00", "periodEnd": "00:00", "price": 25 },
-        { "weekdays": ["SAT","SUN","PH"], "periodStart": "00:00", "periodEnd": "00:00", "price": 32 }
+        { "weekdays": ["MON","TUE","WED","THU","FRI"], "periodStart": "00:00", "periodEnd": "00:00", "price": 36 },
+        { "weekdays": ["SAT","SUN","PH"], "periodStart": "00:00", "periodEnd": "00:00", "price": 38 }
       ]
     }
   },
   {
-    "park_Id": "pv-example-003",
-    "name": { "zh": "示例：旺角住宅停車場", "en": "Example: Mong Kok Residential Car Park" },
-    "displayAddress": { "zh": "旺角（示例地址）", "en": "Mong Kok (example address)" },
-    "latitude": 22.3190,
-    "longitude": 114.1694,
+    "park_Id": "pv-langham-place",
+    "name": { "zh": "朗豪坊停車場", "en": "Langham Place Car Park" },
+    "displayAddress": { "zh": "旺角亞皆老街8號", "en": "8 Argyle Street, Mong Kok" },
+    "latitude": 22.3184,
+    "longitude": 114.1685,
     "isPrivate": true,
     "verified": false,
-    "source": "placeholder — needs on-site tariff verification",
+    "source": "langhamplace.com.hk/visit-us/parking (web, Jul 2026)",
     "lastVerified": null,
     "facilities": [],
-    "heightLimits": [{ "height": 1.85 }],
+    "heightLimits": [{ "height": 2.0 }],
     "privateCar": {
       "hourlyCharges": [
-        { "weekdays": ["MON","TUE","WED","THU","FRI","SAT","SUN","PH"], "periodStart": "00:00", "periodEnd": "00:00", "price": 18 }
+        { "weekdays": ["MON","TUE","WED","THU"], "periodStart": "00:00", "periodEnd": "00:00", "price": 37 },
+        { "weekdays": ["FRI","SAT","SUN","PH"], "periodStart": "00:00", "periodEnd": "00:00", "price": 41 }
       ]
     }
   },
   {
-    "park_Id": "pv-example-004",
-    "name": { "zh": "示例：尖沙咀酒店停車場", "en": "Example: Tsim Sha Tsui Hotel Car Park" },
-    "displayAddress": { "zh": "尖沙咀（示例地址）", "en": "Tsim Sha Tsui (example address)" },
-    "latitude": 22.2970,
-    "longitude": 114.1720,
+    "park_Id": "pv-festival-walk",
+    "name": { "zh": "又一城停車場", "en": "Festival Walk Car Park" },
+    "displayAddress": { "zh": "九龍塘達之路80號", "en": "80 Tat Chee Avenue, Kowloon Tong" },
+    "latitude": 22.3375,
+    "longitude": 114.1749,
     "isPrivate": true,
     "verified": false,
-    "source": "placeholder — needs on-site tariff verification",
+    "source": "festivalwalk.com.hk/en/parking (web, Jul 2026)",
     "lastVerified": null,
-    "facilities": ["disabilities","evCharger"],
-    "heightLimits": [{ "height": 2.1 }],
+    "facilities": [],
+    "heightLimits": [{ "height": 2.0 }],
     "privateCar": {
       "hourlyCharges": [
-        { "weekdays": ["MON","TUE","WED","THU","FRI"], "periodStart": "08:00", "periodEnd": "22:00", "price": 40 },
-        { "weekdays": ["MON","TUE","WED","THU","FRI"], "periodStart": "22:00", "periodEnd": "08:00", "price": 22 },
-        { "weekdays": ["SAT","SUN","PH"], "periodStart": "00:00", "periodEnd": "00:00", "price": 45 }
+        { "weekdays": ["MON","TUE","WED","THU"], "periodStart": "00:00", "periodEnd": "00:00", "price": 24 },
+        { "weekdays": ["FRI","SAT","SUN","PH"], "periodStart": "00:00", "periodEnd": "00:00", "price": 26 }
+      ]
+    }
+  },
+  {
+    "park_Id": "pv-ifc-mall",
+    "name": { "zh": "國際金融中心商場停車場", "en": "IFC Mall Car Park" },
+    "displayAddress": { "zh": "中環金融街8號", "en": "8 Finance Street, Central" },
+    "latitude": 22.2853,
+    "longitude": 114.1585,
+    "isPrivate": true,
+    "verified": false,
+    "source": "ifc.com.hk/en/mall/parking (web, Jul 2026)",
+    "lastVerified": null,
+    "facilities": [],
+    "heightLimits": [{ "height": 2.0 }],
+    "privateCar": {
+      "hourlyCharges": [
+        { "weekdays": ["MON","TUE","WED","THU","FRI","SAT","SUN"], "periodStart": "07:00", "periodEnd": "23:00", "price": 32 },
+        { "weekdays": ["MON","TUE","WED","THU","FRI","SAT","SUN"], "periodStart": "23:00", "periodEnd": "00:00", "price": 18 },
+        { "weekdays": ["MON","TUE","WED","THU","FRI","SAT","SUN"], "periodStart": "00:00", "periodEnd": "07:00", "price": 18 }
+      ]
+    }
+  },
+  {
+    "park_Id": "pv-elements",
+    "name": { "zh": "圓方停車場", "en": "Elements Car Park" },
+    "displayAddress": { "zh": "尖沙咀柯士甸道西1號", "en": "1 Austin Road West, Tsim Sha Tsui" },
+    "latitude": 22.3045,
+    "longitude": 114.1612,
+    "isPrivate": true,
+    "verified": false,
+    "source": "elementshk.com/eng/elements/location/parking (web, Jul 2026)",
+    "lastVerified": null,
+    "facilities": [],
+    "heightLimits": [{ "height": 2.0 }],
+    "privateCar": {
+      "hourlyCharges": [
+        { "weekdays": ["MON","TUE","WED","THU","FRI","SAT","SUN"], "periodStart": "00:00", "periodEnd": "00:00", "price": 26 }
+      ]
+    }
+  },
+  {
+    "park_Id": "pv-pacific-place",
+    "name": { "zh": "太古廣場停車場", "en": "Pacific Place Car Park" },
+    "displayAddress": { "zh": "金鐘金鐘道88號", "en": "88 Queensway, Admiralty" },
+    "latitude": 22.2772,
+    "longitude": 114.1653,
+    "isPrivate": true,
+    "verified": false,
+    "source": "pacificplace.com.hk/en/locationandparking (web, Jul 2026)",
+    "lastVerified": null,
+    "facilities": [],
+    "heightLimits": [{ "height": 2.0 }],
+    "privateCar": {
+      "hourlyCharges": [
+        { "weekdays": ["MON","TUE","WED","THU","FRI","SAT","SUN"], "periodStart": "00:00", "periodEnd": "00:00", "price": 33 }
+      ]
+    }
+  },
+  {
+    "park_Id": "pv-apm-kwun-tong",
+    "name": { "zh": "apm（創紀之城5期）停車場", "en": "apm (Millennium City 5) Car Park" },
+    "displayAddress": { "zh": "觀塘觀塘道418號", "en": "418 Kwun Tong Road, Kwun Tong" },
+    "latitude": 22.3103,
+    "longitude": 114.2263,
+    "isPrivate": true,
+    "verified": false,
+    "source": "ParkDuck / Parkopedia (web, Jul 2026); flat night rate 23:00-08:00 not shown as hourly",
+    "lastVerified": null,
+    "facilities": [],
+    "heightLimits": [{ "height": 2.0 }],
+    "privateCar": {
+      "hourlyCharges": [
+        { "weekdays": ["MON","TUE","WED","THU","FRI","SAT","SUN"], "periodStart": "08:00", "periodEnd": "23:00", "price": 28 }
       ]
     }
   }

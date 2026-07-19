@@ -520,8 +520,11 @@ const T = {
     searchPh:'搜尋目的地…', searchEmpty:'找不到結果', searchErr:'搜尋失敗',
     tabNearby:'附近', tabFav:'已收藏', favEmpty:'尚未收藏停車場',
     away:(km)=> km<1 ? `${Math.round(km*1000)}米` : `${km.toFixed(1)}公里`,
-    unverified:'未經核實 · 資料僅供參考', privateNoLive:'無實時空位資料',
+    unverified:'網上資料 · 請以現場收費表為準', privateNoLive:'無實時空位資料',
     staleFn:(t)=>`離線資料 · ${t}前更新`, evOnly:'只顯示充電車位',
+    rateTitle:'泊車收費', rateNow:'現時', rateDaily:'每日', ratePH:'公眾假期',
+    rateAllDay:'全日', rateFrom:'起', rateNoData:'暫無收費資料',
+    shortDays:{MON:'一',TUE:'二',WED:'三',THU:'四',FRI:'五',SAT:'六',SUN:'日'}, dayPrefix:'週',
   },
   en: {
     tabs: { privateCar:'Car', motorCycle:'Moto', LGV:'LGV', HGV:'HGV', coach:'Coach' },
@@ -544,8 +547,11 @@ const T = {
     searchPh:'Search destination…', searchEmpty:'No results', searchErr:'Search failed',
     tabNearby:'Nearby', tabFav:'Saved', favEmpty:'No saved car parks yet',
     away:(km)=> km<1 ? `${Math.round(km*1000)}m` : `${km.toFixed(1)}km`,
-    unverified:'Unverified · for reference only', privateNoLive:'No live vacancy data',
+    unverified:'From public listings · confirm on-site', privateNoLive:'No live vacancy data',
     staleFn:(t)=>`Offline data · updated ${t}`, evOnly:'EV charger only',
+    rateTitle:'Parking rates', rateNow:'Now', rateDaily:'Daily', ratePH:'Public holiday',
+    rateAllDay:'all day', rateFrom:'from', rateNoData:'No rate data',
+    shortDays:{MON:'Mon',TUE:'Tue',WED:'Wed',THU:'Thu',FRI:'Fri',SAT:'Sat',SUN:'Sun'}, dayPrefix:'',
   },
 };
 
@@ -560,6 +566,9 @@ const METER_OCC_CSV = 'https://resource.data.one.gov.hk/td/psiparkingspaces/occu
 // HK GeoData Address Lookup Service — free-text destination search, no key required
 const ALS_API = 'https://www.als.ogcio.gov.hk/lookup';
 const PRIVATE_CARPARKS_URL = 'data/private-carparks.json';
+// Bulk private-car rates scraped from parkingl.com (see scripts/scrape-parkingl.js).
+// Same schema as PRIVATE_CARPARKS_URL, so it loads through the same path.
+const SCRAPED_CARPARKS_URL = 'data/parkingl-carparks.json';
 const HOLIDAYS_URL         = 'data/holidays.json';
 
 const LS_FAVOURITES = 'hkparking.favourites';
@@ -918,13 +927,13 @@ async function loadHolidays() {
 //  Merged into infoById like a gov carpark; getVacancy() naturally
 //  returns -1 for them since vacancyById has no matching entry.
 // ═══════════════════════════════════════════════════════════════
-async function loadPrivateCarparks() {
+async function loadPrivateCarparks(url = PRIVATE_CARPARKS_URL) {
   try {
-    const res = await fetch(PRIVATE_CARPARKS_URL);
+    const res = await fetch(url);
     if (!res.ok) return;
     const list = await res.json();
     for (const lot of list) {
-      if (!lot.park_Id) continue;
+      if (!lot.park_Id) continue;   // skips the leading _comment header object
       infoById[lot.park_Id] = {
         park_Id: lot.park_Id,
         name: lot.name?.[currentLang] || lot.name?.en || lot.park_Id,
@@ -1059,6 +1068,87 @@ function currentRate(info, vType) {
   return match(dayAbb);
 }
 
+// Compact human label for a charge band's weekdays array, e.g.
+// [MON,TUE,WED,THU,FRI] → "Mon–Fri" / "週一至五", [PH] → "Public holiday".
+const DAY_ORDER = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
+function daysLabel(weekdays) {
+  const sd = t('shortDays');
+  const days = (weekdays || []).filter(d => d !== 'PH').sort((a,b) => DAY_ORDER.indexOf(a) - DAY_ORDER.indexOf(b));
+  const hasPH = (weekdays || []).includes('PH');
+
+  let label = '';
+  if (days.length === 7) {
+    label = t('rateDaily');
+  } else if (days.length) {
+    // collapse contiguous runs (length ≥ 3) into "first–last", else list
+    const parts = [];
+    let i = 0;
+    while (i < days.length) {
+      let j = i;
+      while (j + 1 < days.length && DAY_ORDER.indexOf(days[j+1]) === DAY_ORDER.indexOf(days[j]) + 1) j++;
+      if (j - i >= 2) { parts.push(`${sd[days[i]]}–${sd[days[j]]}`); i = j + 1; }
+      else { for (let k = i; k <= j; k++) parts.push(sd[days[k]]); i = j + 1; }
+    }
+    label = t('dayPrefix') + parts.join(currentLang === 'zh' ? '、' : ', ');
+  }
+  if (hasPH) {
+    const phLabel = days.length ? (currentLang === 'zh' ? '及公眾假期' : ' & PH') : t('ratePH');
+    label = label ? label + phLabel : phLabel;
+  }
+  return label;
+}
+
+function timeLabel(c) {
+  if (c.periodStart === '00:00' && (c.periodEnd === '00:00' || c.periodEnd === '24:00')) return t('rateAllDay');
+  return `${c.periodStart}–${c.periodEnd}`;
+}
+
+// Is this charge band the one in effect right now? Mirrors currentRate()'s
+// PH-takes-priority-then-falls-back-to-weekday precedence. hasPHBand says
+// whether the whole schedule has any explicit PH band.
+function isActiveBand(c, hasPHBand) {
+  const now    = new Date();
+  const isPH   = isPublicHoliday(now);
+  const dayAbb = DAY_ORDER[(now.getDay() + 6) % 7];
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+
+  let dayMatches;
+  if (isPH && hasPHBand)      dayMatches = c.weekdays?.includes('PH');
+  else if (isPH)              dayMatches = c.weekdays?.includes(dayAbb); // fallback to weekday band
+  else                        dayMatches = c.weekdays?.includes(dayAbb);
+  if (!dayMatches) return false;
+
+  const [sh, sm] = c.periodStart.split(':').map(Number);
+  const [eh, em] = c.periodEnd.split(':').map(Number);
+  const start = sh * 60 + sm;
+  const end   = (eh === 0 && em === 0) ? 1440 : eh * 60 + em;
+  return nowMin >= start && nowMin < end;
+}
+
+// Renders the full weekday / weekend / public-holiday rate table, with the
+// band in effect right now highlighted, so a driver sees the price directly.
+function rateScheduleHtml(info, vType) {
+  const charges = info[vType]?.hourlyCharges;
+  if (!charges?.length) return '';
+  const hasPHSibling = charges.some(c => c.weekdays?.includes('PH'));
+
+  const rows = charges.map(c => {
+    const active = isActiveBand(c, hasPHSibling);
+    const days = daysLabel(c.weekdays);
+    const time = timeLabel(c);
+    const when = time === t('rateAllDay') ? days : `${days} · ${time}`;
+    return `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;${active?'font-weight:700;color:#111':''}">
+      <span style="font-size:11.5px;color:${active?'#111':'#888'}">${when}${active?` · <span style="color:#22c55e">${t('rateNow')}</span>`:''}</span>
+      <span style="font-size:12.5px;white-space:nowrap;color:${active?'#111':'#666'}">HK$${c.price}${t('perHour')}</span>
+    </div>`;
+  }).join('');
+
+  return `<div style="margin:6px 0 2px;padding:8px 10px;background:#f9fafb;border-radius:10px">
+    <div style="font-size:10.5px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px">${t('rateTitle')}</div>
+    ${rows}
+  </div>`;
+}
+
 function passesFilters(pid, info) {
   const vd         = info[currentType];
   const hasVacancy = !!vacancyById[pid]?.[currentType];
@@ -1173,22 +1263,33 @@ function makeCarparkPopup(info, vacancy, vType) {
   if (info.facilities?.includes('disabilities')) badges.push(`<span style="background:#eff6ff;color:#1d4ed8;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:500">♿</span>`);
 
   const vcDisplay = vacancy === -1
-    ? `<span style="font-size:18px;color:#9ca3af;font-weight:500">${isPrivate ? t('privateNoLive') : t('noVacancy')}</span>`
+    ? `<span style="font-size:15px;color:#9ca3af;font-weight:500">${isPrivate ? t('privateNoLive') : t('noVacancy')}</span>`
     : `<span style="font-size:42px;font-weight:800;line-height:1;color:${color}">${Math.min(vacancy,999)}</span>${total ? `<span style="color:#ccc;font-size:13px;margin-left:5px;align-self:flex-end;margin-bottom:5px">/ ${total}</span>` : ''}`;
 
+  // Prominent current price line — the answer a driver wants first.
+  const priceLine = rate != null
+    ? `<div style="display:flex;align-items:baseline;gap:6px;margin-bottom:8px">
+         <span style="font-size:26px;font-weight:800;color:#111;line-height:1">HK$${rate}</span>
+         <span style="font-size:13px;color:#888">${t('perHour')} · ${t('rateNow')}</span>
+       </div>`
+    : '';
+
+  const schedule = rateScheduleHtml(info, vType);
+
   const meta = [];
-  if (rate   != null) meta.push(`<b>HK$${rate}</b>${t('perHour')}`);
   if (height != null) meta.push(`${height}m ${t('maxH')}`);
   if (!isPrivate) meta.push(`<span style="color:${isOpen?'#22c55e':'#ef4444'}">${isOpen ? t('open') : t('closed')}</span>`);
 
   return `<div style="font-family:-apple-system,BlinkMacSystemFont,'PingFang TC','Helvetica Neue',sans-serif;min-width:230px;position:relative">
     ${favButton(info.park_Id)}
-    <div style="font-size:14px;font-weight:700;line-height:1.4;margin-bottom:12px;color:#111;padding-right:44px">${info.name}</div>
-    <div style="display:flex;align-items:center;gap:4px;margin-bottom:10px">${vcDisplay}</div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:#555;margin-bottom:${badges.length?'10px':'2px'}">${meta.join(' · ')}</div>
-    ${badges.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${badges.join('')}</div>` : ''}
+    <div style="font-size:14px;font-weight:700;line-height:1.4;margin-bottom:10px;color:#111;padding-right:44px">${info.name}</div>
+    ${priceLine}
+    <div style="display:flex;align-items:center;gap:4px;margin-bottom:${schedule?'8px':'10px'}">${vcDisplay}</div>
+    ${schedule}
+    ${meta.length ? `<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:#555;margin:8px 0 ${badges.length?'10px':'2px'}">${meta.join(' · ')}</div>` : ''}
+    ${badges.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;margin-top:8px">${badges.join('')}</div>` : ''}
     ${isPrivate && !info.verified ? `<div class="popup-unverified">⚠ ${t('unverified')}</div>` : ''}
-    <div style="font-size:11px;color:#bbb;border-top:1px solid #f3f4f6;padding-top:8px;line-height:1.7">
+    <div style="font-size:11px;color:#bbb;border-top:1px solid #f3f4f6;padding-top:8px;line-height:1.7;margin-top:8px">
       ${info.displayAddress || info.address?.streetName || ''}${lu ? `<br>${t('updatedFn', timeAgo(lu))}` : ''}
     </div>
     ${directionsLinks(info.latitude, info.longitude, info.name)}
@@ -1659,6 +1760,7 @@ function setupControls() {
     loadedBounds = null;
     loadForViewport();
     loadPrivateCarparks(); // re-merge with names in the new language
+    loadPrivateCarparks(SCRAPED_CARPARKS_URL);
   });
 
   document.getElementById('locate-btn').addEventListener('click', () => {
@@ -1722,6 +1824,7 @@ async function boot() {
   // Non-blocking: PH calendar + private-lot seed data merge in whenever they arrive
   loadHolidays();
   loadPrivateCarparks();
+  loadPrivateCarparks(SCRAPED_CARPARKS_URL);
 
   // Determine start position: try geolocation first (non-blocking)
   const locPromise = new Promise(resolve => {
