@@ -566,6 +566,9 @@ const METER_OCC_CSV = 'https://resource.data.one.gov.hk/td/psiparkingspaces/occu
 // HK GeoData Address Lookup Service — free-text destination search, no key required
 const ALS_API = 'https://www.als.ogcio.gov.hk/lookup';
 const PRIVATE_CARPARKS_URL = 'data/private-carparks.json';
+// Bulk private-car rates scraped from carcarpark.com (see scripts/scrape-carcarpark.js).
+// Same schema as PRIVATE_CARPARKS_URL, so it loads through the same path.
+const SCRAPED_CARPARKS_URL = 'data/scraped-carparks.json';
 const HOLIDAYS_URL         = 'data/holidays.json';
 
 const LS_FAVOURITES = 'hkparking.favourites';
@@ -924,13 +927,13 @@ async function loadHolidays() {
 //  Merged into infoById like a gov carpark; getVacancy() naturally
 //  returns -1 for them since vacancyById has no matching entry.
 // ═══════════════════════════════════════════════════════════════
-async function loadPrivateCarparks() {
+async function loadPrivateCarparks(url = PRIVATE_CARPARKS_URL) {
   try {
-    const res = await fetch(PRIVATE_CARPARKS_URL);
+    const res = await fetch(url);
     if (!res.ok) return;
     const list = await res.json();
     for (const lot of list) {
-      if (!lot.park_Id) continue;
+      if (!lot.park_Id) continue;   // skips the leading _comment header object
       infoById[lot.park_Id] = {
         park_Id: lot.park_Id,
         name: lot.name?.[currentLang] || lot.name?.en || lot.park_Id,
@@ -1757,6 +1760,7 @@ function setupControls() {
     loadedBounds = null;
     loadForViewport();
     loadPrivateCarparks(); // re-merge with names in the new language
+    loadPrivateCarparks(SCRAPED_CARPARKS_URL);
   });
 
   document.getElementById('locate-btn').addEventListener('click', () => {
@@ -1820,6 +1824,7 @@ async function boot() {
   // Non-blocking: PH calendar + private-lot seed data merge in whenever they arrive
   loadHolidays();
   loadPrivateCarparks();
+  loadPrivateCarparks(SCRAPED_CARPARKS_URL);
 
   // Determine start position: try geolocation first (non-blocking)
   const locPromise = new Promise(resolve => {

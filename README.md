@@ -89,6 +89,13 @@ Government feeds don't cover most private car parks (mall/building operators). `
 - The repo currently ships **7 real major mall car parks** (Times Square, Langham Place, Festival Walk, IFC Mall, Elements, Pacific Place, apm) with weekday / weekend / public-holiday hourly rates sourced from the operators' parking pages and public parking directories (ParkDuck / Parkopedia) in July 2026. They are all `verified: false` because the figures came from published listings rather than a direct on-site check — **confirm and set `verified: true` (with a `lastVerified` date) before treating them as authoritative**, and add more lots the same way.
 - To crowdsource entries from a spreadsheet: export a Google Sheet to CSV with the columns documented at the top of `scripts/csv-to-json.js`, then run `node scripts/csv-to-json.js in.csv data/private-carparks.json`.
 
+### Bulk-scraped rates (`data/scraped-carparks.json`)
+For much wider coverage, `scripts/scrape-carcarpark.js` pulls **~715 private-car car parks** (hourly `時租` rates, with weekday/weekend and time-of-day bands) from the community directory [carcarpark.com](https://carcarpark.com/) (泊車快) into `data/scraped-carparks.json`, using the exact same schema as `private-carparks.json`. The app loads it through the same path, so those lots show a current price on the map just like the curated ones.
+
+- Regenerate with `node scripts/scrape-carcarpark.js` (needs Node 18+ for global `fetch`; it re-fetches all 78 district pages and re-joins them with the site's own map coordinates).
+- Parking meters (咪錶) are **not** part of this source, so only real car-park hourly rates are emitted. `時租:$0` placeholders ("No parking / No time rental") are dropped.
+- Every scraped lot is `verified: false` and carries its source `更新日期` (last-updated date, often several years old) in its `source` field — these are **user-contributed figures; confirm on-site before relying on them**. The curated 7 lots in `private-carparks.json` are kept separate and untouched.
+
 When a car park is tapped, the popup shows the **current hourly rate** as a headline plus the **full weekday / weekend / public-holiday rate table**, with the band in effect right now highlighted. This applies to both government-fed car parks (which carry pricing in the API) and the private lots above. Lots with no live vacancy feed render as a dashed ring showing the current rate instead of a vacancy count, so "no data" and "definitely full" aren't visually confused.
 
 ---
