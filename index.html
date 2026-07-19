@@ -261,6 +261,126 @@
       70% { transform: scale(3.5); opacity: 0; }
       100% { transform: scale(3.5); opacity: 0; }
     }
+
+    /* ── Top-right floating stack: search + EV filter ── */
+    #tr-stack {
+      position: fixed;
+      top: max(env(safe-area-inset-top, 0px) + 68px, 68px);
+      right: 14px; z-index: 999;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .fab {
+      border: none; border-radius: 50%;
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--ink);
+      transition: transform 0.15s ease, color 0.18s ease, background 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fab:active { transform: scale(0.94); }
+    .fab.active { color: var(--accent); background: rgba(59,130,246,0.14) !important; }
+    #list-btn { position: fixed; bottom: max(env(safe-area-inset-bottom, 0px) + 152px, 152px); right: 14px; z-index: 1000; }
+
+    /* ── Search overlay ── */
+    #search-overlay {
+      position: fixed; inset: 0; z-index: 1500;
+      background: rgba(28,25,23,0.28);
+      display: none; flex-direction: column;
+      padding: max(env(safe-area-inset-top,0px) + 12px, 12px) 12px 12px;
+    }
+    #search-overlay.open { display: flex; }
+    #search-box {
+      border-radius: 16px; padding: 4px 4px 4px 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    #search-input {
+      flex: 1; border: none; outline: none; background: transparent;
+      font-size: 15px; padding: 10px 0; color: var(--ink);
+      font-family: inherit;
+    }
+    #search-close {
+      border: none; background: transparent; color: var(--ink-mid);
+      width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; -webkit-tap-highlight-color: transparent;
+    }
+    #search-results {
+      margin-top: 8px; border-radius: 16px; overflow: hidden auto;
+      max-height: 60vh;
+    }
+    .search-item {
+      padding: 12px 16px; font-size: 13.5px; color: var(--ink-soft);
+      border-bottom: 1px solid var(--hairline); cursor: pointer;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:active { background: rgba(28,25,23,0.05); }
+    .search-empty { padding: 16px; font-size: 12.5px; color: var(--ink-faint); text-align: center; }
+
+    /* ── List / favourites bottom sheet ── */
+    #list-sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 1600;
+      background: var(--paper);
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -8px 32px rgba(0,0,0,0.22);
+      max-height: 72vh;
+      display: flex; flex-direction: column;
+      transform: translateY(105%);
+      transition: transform 0.28s cubic-bezier(0.32,0.72,0,1);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    #list-sheet.open { transform: translateY(0); }
+    #list-sheet-scrim {
+      position: fixed; inset: 0; z-index: 1550;
+      background: rgba(28,25,23,0.28);
+      display: none;
+    }
+    #list-sheet-scrim.open { display: block; }
+    #list-sheet-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px 8px;
+    }
+    #list-sheet-tabs { display: flex; gap: 6px; }
+    .lst-tab {
+      border: none; border-radius: 50px; padding: 6px 13px;
+      font-size: 12.5px; font-weight: 500; cursor: pointer;
+      background: var(--hairline); color: var(--ink-mid);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .lst-tab.active { background: var(--ink); color: #fff; }
+    #list-sheet-close {
+      border: none; background: transparent; color: var(--ink-faint);
+      width: 30px; height: 30px; cursor: pointer; font-size: 17px;
+    }
+    #list-sheet-body { overflow-y: auto; padding: 4px 8px 14px; }
+    .lst-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 10px; border-radius: 14px; cursor: pointer;
+    }
+    .lst-item:active { background: rgba(28,25,23,0.05); }
+    .lst-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+    .lst-main { flex: 1; min-width: 0; }
+    .lst-name { font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lst-sub { font-size: 11.5px; color: var(--ink-mid); margin-top: 2px; }
+    .lst-side { text-align: right; flex-shrink: 0; }
+    .lst-dist { font-size: 11px; color: var(--ink-faint); }
+    .lst-price { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
+    .lst-star { flex-shrink: 0; background: none; border: none; font-size: 17px; color: var(--ink-faint); cursor: pointer; padding: 4px; }
+    .lst-star.saved { color: #f59e0b; }
+    .lst-empty { padding: 30px 16px; text-align: center; font-size: 12.5px; color: var(--ink-faint); }
+
+    /* ── Popup directions row + favourite star ── */
+    .popup-dir-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .popup-dir-link {
+      font-size: 11.5px; color: #3b82f6; text-decoration: none; font-weight: 500;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .popup-fav-btn {
+      border: none; background: none; cursor: pointer; font-size: 18px;
+      position: absolute; top: 12px; right: 34px; color: var(--ink-faint);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .popup-fav-btn.saved { color: #f59e0b; }
+    .popup-unverified { font-size: 10.5px; color: #f59e0b; margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -276,6 +396,48 @@
     <button class="v-btn" data-type="coach" id="btn-coach">旅巴</button>
   </div>
   <button class="v-btn" id="lang-btn">EN</button>
+</div>
+
+<div id="tr-stack">
+  <button id="search-btn" class="fab glass" title="Search" aria-label="Search destination">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true">
+      <circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.2" y2="16.2"/>
+    </svg>
+  </button>
+  <button id="ev-btn" class="fab glass" title="EV only" aria-label="Toggle EV charger only">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </svg>
+  </button>
+</div>
+
+<div id="search-overlay">
+  <div id="search-box" class="glass">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true" style="flex-shrink:0;color:var(--ink-faint)">
+      <circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.2" y2="16.2"/>
+    </svg>
+    <input id="search-input" type="text" autocomplete="off" autocorrect="off" spellcheck="false" />
+    <button id="search-close" aria-label="Close search">✕</button>
+  </div>
+  <div id="search-results" class="glass"></div>
+</div>
+
+<div id="list-sheet-scrim"></div>
+<button id="list-btn" class="fab glass" title="List" aria-label="List view">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+    <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+    <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+  </svg>
+</button>
+<div id="list-sheet">
+  <div id="list-sheet-header">
+    <div id="list-sheet-tabs">
+      <button class="lst-tab active" data-tab="nearby" id="tab-nearby">Nearby</button>
+      <button class="lst-tab" data-tab="fav" id="tab-fav">Saved</button>
+    </div>
+    <button id="list-sheet-close" aria-label="Close list">✕</button>
+  </div>
+  <div id="list-sheet-body"></div>
 </div>
 
 <div id="bottom-bar">
@@ -352,9 +514,14 @@ const T = {
     updatedFn: (t) => `${t}前更新`,
     justNow:'剛剛', minAgoFn:(m)=>`${m}分鐘前`, hrAgoFn:(h)=>`${h}小時前`,
     meterTitle:'咪錶泊車位', occupied:'已佔用', vacant:'空置',
-    directions:'導航前往',
+    directions:'導航前往', dirGoogle:'Google 地圖', dirApple:'Apple 地圖', dirWaze:'Waze', dirAmap:'高德地圖',
     nearby:'附近', locErr:'無法取得位置', dataErr:'載入資料失敗，請重試',
     status: (n,t) => `${n}個停車場 · ${t}`,
+    searchPh:'搜尋目的地…', searchEmpty:'找不到結果', searchErr:'搜尋失敗',
+    tabNearby:'附近', tabFav:'已收藏', favEmpty:'尚未收藏停車場',
+    away:(km)=> km<1 ? `${Math.round(km*1000)}米` : `${km.toFixed(1)}公里`,
+    unverified:'未經核實 · 資料僅供參考', privateNoLive:'無實時空位資料',
+    staleFn:(t)=>`離線資料 · ${t}前更新`, evOnly:'只顯示充電車位',
   },
   en: {
     tabs: { privateCar:'Car', motorCycle:'Moto', LGV:'LGV', HGV:'HGV', coach:'Coach' },
@@ -371,9 +538,14 @@ const T = {
     updatedFn: (t) => `Updated ${t}`,
     justNow:'just now', minAgoFn:(m)=>`${m}m ago`, hrAgoFn:(h)=>`${h}h ago`,
     meterTitle:'Parking Meter', occupied:'Occupied', vacant:'Vacant',
-    directions:'Get Directions',
+    directions:'Get Directions', dirGoogle:'Google Maps', dirApple:'Apple Maps', dirWaze:'Waze', dirAmap:'Amap',
     nearby:'nearby', locErr:'Location unavailable', dataErr:'Failed to load data',
     status: (n,t) => `${n} lots · ${t}`,
+    searchPh:'Search destination…', searchEmpty:'No results', searchErr:'Search failed',
+    tabNearby:'Nearby', tabFav:'Saved', favEmpty:'No saved car parks yet',
+    away:(km)=> km<1 ? `${Math.round(km*1000)}m` : `${km.toFixed(1)}km`,
+    unverified:'Unverified · for reference only', privateNoLive:'No live vacancy data',
+    staleFn:(t)=>`Offline data · updated ${t}`, evOnly:'EV charger only',
   },
 };
 
@@ -385,6 +557,13 @@ const CARPARK_API   = 'https://api.data.gov.hk/v1/carpark-info-vacancy';
 const METER_REST    = 'https://portal.csdi.gov.hk/server/rest/services/common/td_rcd_1638930345315_81787/MapServer/0/query';
 // Live occupancy CSV (all HK, ~few KB, join by ParkingSpaceId)
 const METER_OCC_CSV = 'https://resource.data.one.gov.hk/td/psiparkingspaces/occupancystatus/occupancystatus.csv';
+// HK GeoData Address Lookup Service — free-text destination search, no key required
+const ALS_API = 'https://www.als.ogcio.gov.hk/lookup';
+const PRIVATE_CARPARKS_URL = 'data/private-carparks.json';
+const HOLIDAYS_URL         = 'data/holidays.json';
+
+const LS_FAVOURITES = 'hkparking.favourites';
+const LS_SNAPSHOT   = 'hkparking.snapshot';
 
 const HK_CENTER    = [22.3193, 114.1694];
 const ZOOM_START   = 16;
@@ -431,6 +610,14 @@ let userCircle     = null;
 let userLatLng     = null;
 let followUser     = true;
 let dataLoaded     = false;
+let carparkMarkers = {};  // park_Id → Leaflet marker (kept across renders so open popups survive refresh)
+let holidaySet      = new Set();  // 'YYYY-MM-DD' strings for the PH pricing band
+let favourites       = new Set(); // saved park_Id / meter spaceId, persisted to localStorage
+let evOnly           = false;
+let searchMarker     = null;
+let searchDebounce   = null;
+let listSheetTab      = 'nearby';
+let usedOfflineSnapshot = false;
 
 // ═══════════════════════════════════════════════════════════════
 //  Shortcuts
@@ -456,7 +643,7 @@ function initMap(center, zoom) {
   }).setView(center, zoom);
 
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · Data: <a href="https://data.gov.hk">DATA.GOV.HK</a>',
     subdomains: 'abcd', maxZoom: 20,
   }).addTo(map);
 
@@ -579,13 +766,19 @@ async function loadForViewport() {
     for (const v of vacArr) vacancyById[v.park_Id] = v;
 
     dataLoaded = true;
+    usedOfflineSnapshot = false;
     render();
+    saveSnapshot();
 
     // Load parking meters only when zoomed in enough to stay under the 3 000-record cap
     if (map.getZoom() >= ZOOM_METER_LOAD) loadMeters(bounds);
   } catch (err) {
     console.error('Load failed:', err);
-    showError(t('dataErr'));
+    if (!dataLoaded && loadSnapshot()) {
+      // fell back to last-known-good data, already rendered + labelled by loadSnapshot()
+    } else {
+      showError(t('dataErr'));
+    }
   } finally {
     hideLoading();
   }
@@ -706,6 +899,102 @@ async function apiFetch(params) {
 }
 
 // ═══════════════════════════════════════════════════════════════
+//  Public holidays (drives the 'PH' pricing band)
+// ═══════════════════════════════════════════════════════════════
+async function loadHolidays() {
+  try {
+    const res = await fetch(HOLIDAYS_URL);
+    if (!res.ok) return;
+    const data = await res.json();
+    const year = String(new Date().getFullYear());
+    for (const key of [year, String(Number(year) + 1)]) {
+      for (const d of (data[key] || [])) holidaySet.add(d);
+    }
+  } catch (e) { console.warn('Holiday list load failed:', e); }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  Private car parks — no live vacancy feed, seeded from a static file.
+//  Merged into infoById like a gov carpark; getVacancy() naturally
+//  returns -1 for them since vacancyById has no matching entry.
+// ═══════════════════════════════════════════════════════════════
+async function loadPrivateCarparks() {
+  try {
+    const res = await fetch(PRIVATE_CARPARKS_URL);
+    if (!res.ok) return;
+    const list = await res.json();
+    for (const lot of list) {
+      if (!lot.park_Id) continue;
+      infoById[lot.park_Id] = {
+        park_Id: lot.park_Id,
+        name: lot.name?.[currentLang] || lot.name?.en || lot.park_Id,
+        displayAddress: lot.displayAddress?.[currentLang] || lot.displayAddress?.en || '',
+        latitude: lot.latitude,
+        longitude: lot.longitude,
+        opening_status: 'OPEN',
+        facilities: lot.facilities || [],
+        heightLimits: lot.heightLimits || [],
+        privateCar: lot.privateCar,
+        motorCycle: lot.motorCycle,
+        LGV: lot.LGV,
+        HGV: lot.HGV,
+        coach: lot.coach,
+        isPrivate: true,
+        verified: !!lot.verified,
+      };
+    }
+    render();
+  } catch (e) { console.warn('Private car park data load failed:', e); }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  Offline last-known-good snapshot — lets the shell show something
+//  useful (labelled as stale) when a network call fails mid-trip.
+// ═══════════════════════════════════════════════════════════════
+function saveSnapshot() {
+  try {
+    localStorage.setItem(LS_SNAPSHOT, JSON.stringify({
+      infoById, vacancyById, ts: Date.now(),
+    }));
+  } catch (e) { /* storage full / unavailable — ignore */ }
+}
+
+function loadSnapshot() {
+  try {
+    const raw = localStorage.getItem(LS_SNAPSHOT);
+    if (!raw) return false;
+    const snap = JSON.parse(raw);
+    infoById    = { ...snap.infoById, ...infoById };
+    vacancyById = { ...snap.vacancyById, ...vacancyById };
+    usedOfflineSnapshot = true;
+    dataLoaded = true;
+    render();
+    showError(t('staleFn', timeAgo(new Date(snap.ts).toISOString())));
+    return true;
+  } catch (e) { return false; }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  Favourites (localStorage, shared across carparks + meters)
+// ═══════════════════════════════════════════════════════════════
+function loadFavourites() {
+  try {
+    const raw = localStorage.getItem(LS_FAVOURITES);
+    favourites = new Set(raw ? JSON.parse(raw) : []);
+  } catch (e) { favourites = new Set(); }
+}
+function saveFavourites() {
+  try { localStorage.setItem(LS_FAVOURITES, JSON.stringify([...favourites])); } catch (e) {}
+}
+function toggleFavourite(id) {
+  if (favourites.has(id)) favourites.delete(id); else favourites.add(id);
+  saveFavourites();
+  document.querySelectorAll(`.popup-fav-btn[data-id="${id}"]`).forEach(b => b.classList.toggle('saved', favourites.has(id)));
+  if (listSheetTab === 'fav') renderListSheet();
+}
+window.hkToggleFav = toggleFavourite;
+
+// ═══════════════════════════════════════════════════════════════
 //  Domain helpers
 // ═══════════════════════════════════════════════════════════════
 function getVacancy(pid, vType) {
@@ -731,21 +1020,60 @@ function vacancyColor(vacancy, total) {
   return COL.full;
 }
 
+function isPublicHoliday(date) {
+  // Local calendar date, not UTC — toISOString() would roll to the wrong day
+  // near midnight in HK (UTC+8).
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return holidaySet.has(`${y}-${m}-${d}`);
+}
+
 function currentRate(info, vType) {
   const charges = info[vType]?.hourlyCharges;
   if (!charges?.length) return null;
   const now    = new Date();
+  const isPH   = isPublicHoliday(now);
   const dayAbb = ['SUN','MON','TUE','WED','THU','FRI','SAT'][now.getDay()];
   const nowMin = now.getHours() * 60 + now.getMinutes();
-  for (const c of charges) {
-    if (!c.weekdays?.includes(dayAbb)) continue;
-    const [sh, sm] = c.periodStart.split(':').map(Number);
-    const [eh, em] = c.periodEnd.split(':').map(Number);
-    const start = sh * 60 + sm;
-    const end   = (eh === 0 && em === 0) ? 1440 : eh * 60 + em;
-    if (nowMin >= start && nowMin < end) return c.price;
+
+  const match = (dayToken) => {
+    for (const c of charges) {
+      if (!c.weekdays?.includes(dayToken)) continue;
+      const [sh, sm] = c.periodStart.split(':').map(Number);
+      const [eh, em] = c.periodEnd.split(':').map(Number);
+      const start = sh * 60 + sm;
+      const end   = (eh === 0 && em === 0) ? 1440 : eh * 60 + em;
+      if (nowMin >= start && nowMin < end) return c.price;
+    }
+    return null;
+  };
+
+  // Public-holiday band takes priority when present; lots without one fall
+  // back to their normal weekday match (or SAT/SUN band, if the holiday falls
+  // on what would otherwise be a weekday rate).
+  if (isPH) {
+    const phRate = match('PH');
+    if (phRate != null) return phRate;
   }
-  return null;
+  return match(dayAbb);
+}
+
+function passesFilters(pid, info) {
+  const vd         = info[currentType];
+  const hasVacancy = !!vacancyById[pid]?.[currentType];
+  if (!vd && !hasVacancy) return false;
+  if (vd && vd.space === 0 && !hasVacancy) return false;
+  if (evOnly && !info.facilities?.includes('evCharger')) return false;
+  return true;
+}
+
+function haversineKm(a, b) {
+  const R = 6371;
+  const dLat = (b[0]-a[0]) * Math.PI/180;
+  const dLng = (b[1]-a[1]) * Math.PI/180;
+  const s = Math.sin(dLat/2)**2 + Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLng/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1-s));
 }
 
 function timeAgo(ts) {
@@ -777,6 +1105,17 @@ function makeDotIcon(color) {
   });
 }
 
+// Private / no-live-data lots: hollow dashed ring showing the current rate
+// instead of a vacancy count, so drivers don't mistake "no data" for "full".
+function makePrivateIcon(priceLabel) {
+  const fs = priceLabel.length >= 4 ? 9.5 : 11;
+  return L.divIcon({
+    className   : '',
+    html        : `<div style="background:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:${COL.nodata};font-weight:700;font-size:${fs}px;border:2.5px dashed ${COL.nodata};box-shadow:0 2px 10px rgba(0,0,0,0.18);">${priceLabel}</div>`,
+    iconSize    : [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -21],
+  });
+}
+
 // null = no occupancy data (meter down / not equipped)
 function makeMeterIcon(occupancy) {
   const bg = occupancy === 'V' ? '#22c55e' : occupancy === 'O' ? '#ef4444' : '#9ca3af';
@@ -800,19 +1139,24 @@ function makeMeterClusterIcon(vacantCount, color) {
 // ═══════════════════════════════════════════════════════════════
 //  Popup builders
 // ═══════════════════════════════════════════════════════════════
-function directionsUrl(lat, lng) {
-  // Apple Maps on iOS/iPadOS, Google Maps everywhere else
-  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
-    return `maps://maps.apple.com/?daddr=${lat},${lng}`;
-  }
-  return `https://maps.google.com/maps?daddr=${lat},${lng}`;
+// Multiple nav apps: HTTPS URLs so they work as plain links inside a Leaflet
+// popup (raw `maps://` / `waze://` schemes are unreliable from within an
+// installed PWA's webview); each host redirects into its native app when installed.
+function directionsLinks(lat, lng, name) {
+  const label = encodeURIComponent(name || '');
+  const links = [
+    { key: 'dirGoogle', href: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}` },
+    { key: 'dirApple',  href: `https://maps.apple.com/?daddr=${lat},${lng}` },
+    { key: 'dirWaze',   href: `https://waze.com/ul?ll=${lat},${lng}&navigate=yes` },
+    { key: 'dirAmap',   href: `https://uri.amap.com/navigation?to=${lng},${lat},${label}&mode=car&policy=1&src=hkparking&coordinate=gaocoord&callnative=1` },
+  ];
+  return `<div class="popup-dir-row">${links.map(l =>
+    `<a class="popup-dir-link" href="${l.href}" target="_blank" rel="noopener noreferrer">${t(l.key)} ↗</a>`
+  ).join('')}</div>`;
 }
-function directionsLink(lat, lng) {
-  return `<a href="${directionsUrl(lat, lng)}" target="_blank" rel="noopener noreferrer"
-    style="display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:12px;
-    color:#3b82f6;text-decoration:none;font-weight:500;-webkit-tap-highlight-color:transparent">
-    ${t('directions')} ↗
-  </a>`;
+function favButton(id) {
+  const saved = favourites.has(id) ? ' saved' : '';
+  return `<button class="popup-fav-btn${saved}" data-id="${id}" onclick="window.hkToggleFav('${id}')" aria-label="Save">${favourites.has(id) ? '★' : '☆'}</button>`;
 }
 function makeCarparkPopup(info, vacancy, vType) {
   const vd     = info[vType];
@@ -822,29 +1166,32 @@ function makeCarparkPopup(info, vacancy, vType) {
   const height = info.heightLimits?.[0]?.height;
   const lu     = getLastUpdate(info.park_Id, vType);
   const isOpen = info.opening_status !== 'CLOSE';
+  const isPrivate = !!info.isPrivate;
 
   const badges = [];
   if (info.facilities?.includes('evCharger'))    badges.push(`<span style="background:#f0fdf4;color:#166534;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:500">⚡ EV</span>`);
   if (info.facilities?.includes('disabilities')) badges.push(`<span style="background:#eff6ff;color:#1d4ed8;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:500">♿</span>`);
 
   const vcDisplay = vacancy === -1
-    ? `<span style="font-size:18px;color:#9ca3af;font-weight:500">${t('noVacancy')}</span>`
+    ? `<span style="font-size:18px;color:#9ca3af;font-weight:500">${isPrivate ? t('privateNoLive') : t('noVacancy')}</span>`
     : `<span style="font-size:42px;font-weight:800;line-height:1;color:${color}">${Math.min(vacancy,999)}</span>${total ? `<span style="color:#ccc;font-size:13px;margin-left:5px;align-self:flex-end;margin-bottom:5px">/ ${total}</span>` : ''}`;
 
   const meta = [];
   if (rate   != null) meta.push(`<b>HK$${rate}</b>${t('perHour')}`);
   if (height != null) meta.push(`${height}m ${t('maxH')}`);
-  meta.push(`<span style="color:${isOpen?'#22c55e':'#ef4444'}">${isOpen ? t('open') : t('closed')}</span>`);
+  if (!isPrivate) meta.push(`<span style="color:${isOpen?'#22c55e':'#ef4444'}">${isOpen ? t('open') : t('closed')}</span>`);
 
-  return `<div style="font-family:-apple-system,BlinkMacSystemFont,'PingFang TC','Helvetica Neue',sans-serif;min-width:230px">
-    <div style="font-size:14px;font-weight:700;line-height:1.4;margin-bottom:12px;color:#111;padding-right:18px">${info.name}</div>
+  return `<div style="font-family:-apple-system,BlinkMacSystemFont,'PingFang TC','Helvetica Neue',sans-serif;min-width:230px;position:relative">
+    ${favButton(info.park_Id)}
+    <div style="font-size:14px;font-weight:700;line-height:1.4;margin-bottom:12px;color:#111;padding-right:44px">${info.name}</div>
     <div style="display:flex;align-items:center;gap:4px;margin-bottom:10px">${vcDisplay}</div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:#555;margin-bottom:${badges.length?'10px':'2px'}">${meta.join(' · ')}</div>
     ${badges.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${badges.join('')}</div>` : ''}
+    ${isPrivate && !info.verified ? `<div class="popup-unverified">⚠ ${t('unverified')}</div>` : ''}
     <div style="font-size:11px;color:#bbb;border-top:1px solid #f3f4f6;padding-top:8px;line-height:1.7">
       ${info.displayAddress || info.address?.streetName || ''}${lu ? `<br>${t('updatedFn', timeAgo(lu))}` : ''}
     </div>
-    ${directionsLink(info.latitude, info.longitude)}
+    ${directionsLinks(info.latitude, info.longitude, info.name)}
   </div>`;
 }
 
@@ -877,14 +1224,15 @@ function makeMeterPopup(spaceId, space, occ) {
   if (ratePerHr != null) meta.push(`<b>HK$${ratePerHr}</b>${t('perHour')}`);
   if (maxLabel)          meta.push(maxLabel);
 
-  return `<div style="font-family:-apple-system,BlinkMacSystemFont,'PingFang TC',sans-serif;min-width:200px">
-    <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:3px">${t('meterTitle')}</div>
+  return `<div style="font-family:-apple-system,BlinkMacSystemFont,'PingFang TC',sans-serif;min-width:200px;position:relative">
+    ${favButton(spaceId)}
+    <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:3px;padding-right:34px">${t('meterTitle')}</div>
     <div style="font-size:11px;color:#aaa;margin-bottom:12px">${[district,street].filter(Boolean).join(' · ')}</div>
     <div style="font-size:30px;font-weight:800;color:${statusColor};margin-bottom:10px">${statusText}</div>
     ${meta.length ? `<div style="font-size:13px;color:#555;margin-bottom:8px">${meta.join(' · ')}</div>` : ''}
     ${!meterOK ? `<div style="font-size:11px;color:#f59e0b;margin-bottom:6px">⚠ ${currentLang==='zh'?'咪錶異常':'Meter issue'}</div>` : ''}
     <div style="font-size:11px;color:#ccc">ID: ${spaceId}${updatedLabel ? `<br>${t('updatedFn', updatedLabel)}` : ''}</div>
-    ${directionsLink(space.lat, space.lng)}
+    ${directionsLinks(space.lat, space.lng, t('meterTitle'))}
   </div>`;
 }
 
@@ -898,32 +1246,58 @@ function render() {
   updateStatus();
 }
 
+// Diffs against the previous render (carparkMarkers, keyed by park_Id) instead
+// of clearLayers()+rebuild, so a popup the driver has open stays open across
+// the 60s vacancy refresh — only markers that enter/leave the filtered view
+// are added/removed; existing ones just get their icon/popup content updated.
 function renderCarparks() {
-  carparkLayer.clearLayers();
-
   const bounds      = map.getBounds().pad(0.04);
   const zoom        = map.getZoom();
   const showNumbers = zoom >= ZOOM_NUMBERS;
   let count = 0;
+  const seen = new Set();
 
   for (const [pid, info] of Object.entries(infoById)) {
     if (!info.latitude || !info.longitude) continue;
-    const vd         = info[currentType];
-    const hasVacancy = !!vacancyById[pid]?.[currentType];
-    if (!vd && !hasVacancy) continue;
-    if (vd && vd.space === 0 && !hasVacancy) continue;
+    if (!passesFilters(pid, info)) continue;
     if (!bounds.contains([info.latitude, info.longitude])) continue;
 
     count++;
+    seen.add(pid);
     const vacancy  = getVacancy(pid, currentType);
+    const vd       = info[currentType];
     const totalSpc = vd?.space ?? 0;
     const color    = vacancyColor(vacancy, totalSpc);
-    const label    = vacancy === -1 ? '?' : String(Math.min(vacancy, 999));
+    const isPrivateNoData = info.isPrivate && vacancy === -1;
 
-    const icon   = showNumbers ? makeNumberedIcon(label, color) : makeDotIcon(color);
-    const marker = L.marker([info.latitude, info.longitude], { icon });
-    marker.bindPopup(makeCarparkPopup(info, vacancy, currentType), { maxWidth:280, minWidth:240 });
-    carparkLayer.addLayer(marker);
+    let icon;
+    if (isPrivateNoData) {
+      const rate = currentRate(info, currentType);
+      icon = makePrivateIcon(rate != null ? `$${rate}` : '$?');
+    } else {
+      const label = vacancy === -1 ? '?' : String(Math.min(vacancy, 999));
+      icon = showNumbers ? makeNumberedIcon(label, color) : makeDotIcon(color);
+    }
+
+    const popupHtml = makeCarparkPopup(info, vacancy, currentType);
+    let marker = carparkMarkers[pid];
+    if (marker) {
+      marker.setIcon(icon);
+      marker.setPopupContent(popupHtml);
+      if (!carparkLayer.hasLayer(marker)) carparkLayer.addLayer(marker);
+    } else {
+      marker = L.marker([info.latitude, info.longitude], { icon });
+      marker.bindPopup(popupHtml, { maxWidth:280, minWidth:240 });
+      carparkLayer.addLayer(marker);
+      carparkMarkers[pid] = marker;
+    }
+  }
+
+  for (const [pid, marker] of Object.entries(carparkMarkers)) {
+    if (!seen.has(pid)) {
+      carparkLayer.removeLayer(marker);
+      delete carparkMarkers[pid];
+    }
   }
 
   return count;
@@ -965,6 +1339,7 @@ function renderMeters() {
       const occ  = meterOccupancy[id];
       const icon = makeMeterIcon(occ?.occupancy ?? null);
       const marker = L.marker([space.lat, space.lng], { icon });
+      marker._spaceId = id;
       marker.bindPopup(makeMeterPopup(id, space, occ), { maxWidth:240, minWidth:200 });
       meterLayer.addLayer(marker);
     }
@@ -1003,10 +1378,7 @@ function updateStatus() {
   let count = 0;
   for (const [pid, info] of Object.entries(infoById)) {
     if (!info.latitude || !info.longitude) continue;
-    const vd         = info[currentType];
-    const hasVacancy = !!vacancyById[pid]?.[currentType];
-    if (!vd && !hasVacancy) continue;
-    if (vd && vd.space === 0 && !hasVacancy) continue;
+    if (!passesFilters(pid, info)) continue;
     if (bounds.contains([info.latitude, info.longitude])) count++;
   }
   const now = new Date().toLocaleTimeString(currentLang === 'zh' ? 'zh-HK' : 'en-HK', { hour:'2-digit', minute:'2-digit' });
@@ -1073,8 +1445,197 @@ function applyLang() {
   // Zoom hint
   document.getElementById('zoom-hint').textContent = lang.zoomHint;
 
+  // Search + list sheet
+  document.getElementById('search-input').placeholder = lang.searchPh;
+  document.getElementById('tab-nearby').textContent    = lang.tabNearby;
+  document.getElementById('tab-fav').textContent       = lang.tabFav;
+  document.getElementById('ev-btn').title              = lang.evOnly;
+
   // HTML lang attribute
   document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  Destination search — HK GeoData Address Lookup Service (ALS)
+// ═══════════════════════════════════════════════════════════════
+function openSearch() {
+  document.getElementById('search-overlay').classList.add('open');
+  setTimeout(() => document.getElementById('search-input').focus(), 50);
+}
+function closeSearch() {
+  document.getElementById('search-overlay').classList.remove('open');
+  document.getElementById('search-results').innerHTML = '';
+  document.getElementById('search-input').value = '';
+}
+
+async function runSearch(query) {
+  const resultsEl = document.getElementById('search-results');
+  if (!query.trim()) { resultsEl.innerHTML = ''; return; }
+  try {
+    const params = new URLSearchParams({ q: query, n: '8' });
+    const res = await fetch(`${ALS_API}?${params}`, { headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data  = await res.json();
+    const items = data?.SuggestedAddress || [];
+    if (!items.length) { resultsEl.innerHTML = `<div class="search-empty">${t('searchEmpty')}</div>`; return; }
+
+    resultsEl.innerHTML = items.map((it, i) => {
+      const pa = it.Address?.PremisesAddress;
+      const a  = currentLang === 'zh' ? pa?.ChiPremisesAddress : pa?.EngPremisesAddress;
+      const label = [a?.BuildingName, a?.EngStreet?.StreetName || a?.ChiStreet?.StreetName, a?.EngDistrict?.DcDistrict || a?.ChiDistrict?.DcDistrict]
+        .filter(Boolean).join(currentLang === 'zh' ? '' : ', ');
+      return `<div class="search-item" data-idx="${i}">${label || query}</div>`;
+    }).join('');
+
+    resultsEl.querySelectorAll('.search-item').forEach(el => {
+      el.addEventListener('click', () => {
+        const item = items[Number(el.dataset.idx)];
+        const geo  = item?.Address?.PremisesAddress?.GeospatialInformation;
+        if (!geo) return;
+        selectSearchLocation(Number(geo.Latitude), Number(geo.Longitude));
+      });
+    });
+  } catch (e) {
+    console.warn('Search failed:', e);
+    resultsEl.innerHTML = `<div class="search-empty">${t('searchErr')}</div>`;
+  }
+}
+
+function selectSearchLocation(lat, lng) {
+  closeSearch();
+  if (isNaN(lat) || isNaN(lng)) return;
+  if (searchMarker) map.removeLayer(searchMarker);
+  searchMarker = L.marker([lat, lng], { icon: L.divIcon({
+    className: '',
+    html: `<div style="width:16px;height:16px;background:#ef4444;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.3)"></div>`,
+    iconSize: [16, 16], iconAnchor: [8, 16],
+  }) }).addTo(map);
+  followUser = false;
+  map.setView([lat, lng], ZOOM_START, { animate: true, duration: 0.8 });
+  loadedBounds = null;
+  loadForViewport();
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  List / favourites bottom sheet
+// ═══════════════════════════════════════════════════════════════
+function resolveFavouriteEntry(id) {
+  if (infoById[id]) {
+    const info = infoById[id];
+    return { id, lat: info.latitude, lng: info.longitude, name: info.name, isMeter: false, info };
+  }
+  if (meterSpaces[id]) {
+    const space = meterSpaces[id];
+    return { id, lat: space.lat, lng: space.lng, name: t('meterTitle'), isMeter: true, space };
+  }
+  return null;
+}
+
+function nearbyEntries(limit = 40) {
+  const originLL = userLatLng || map.getCenter();
+  const origin   = [originLL.lat, originLL.lng];
+  const list = [];
+  for (const [pid, info] of Object.entries(infoById)) {
+    if (!info.latitude || !info.longitude) continue;
+    if (!passesFilters(pid, info)) continue;
+    const vacancy = getVacancy(pid, currentType);
+    const vd      = info[currentType];
+    const total   = vd?.space ?? 0;
+    list.push({
+      id: pid, isMeter: false, lat: info.latitude, lng: info.longitude, name: info.name,
+      vacancy, total, rate: currentRate(info, currentType),
+      dist: haversineKm(origin, [info.latitude, info.longitude]),
+      color: vacancyColor(vacancy, total), isPrivate: !!info.isPrivate,
+    });
+  }
+  list.sort((a, b) => a.dist - b.dist || (a.rate ?? 1e9) - (b.rate ?? 1e9));
+  return list.slice(0, limit);
+}
+
+function favEntries() {
+  const list = [];
+  for (const id of favourites) {
+    const r = resolveFavouriteEntry(id);
+    if (!r) continue;
+    if (!r.isMeter) {
+      const vacancy = getVacancy(id, currentType);
+      const vd      = r.info[currentType];
+      const total   = vd?.space ?? 0;
+      list.push({ id, isMeter: false, lat: r.lat, lng: r.lng, name: r.name, vacancy, total,
+        rate: currentRate(r.info, currentType), dist: null, color: vacancyColor(vacancy, total), isPrivate: !!r.info.isPrivate });
+    } else {
+      const occ   = meterOccupancy[id]?.occupancy;
+      const color = occ === 'V' ? COL.available : occ === 'O' ? COL.full : COL.nodata;
+      const rate  = (r.space.TimeUnit > 0) ? Math.round((r.space.PaymentUnit / r.space.TimeUnit) * 60) : null;
+      list.push({ id, isMeter: true, lat: r.lat, lng: r.lng, name: r.name, vacancy: null, total: null, rate, dist: null, color, isPrivate: false });
+    }
+  }
+  return list;
+}
+
+function renderListSheet() {
+  const body    = document.getElementById('list-sheet-body');
+  const entries = listSheetTab === 'nearby' ? nearbyEntries() : favEntries();
+
+  if (!entries.length) {
+    body.innerHTML = `<div class="lst-empty">${listSheetTab === 'nearby' ? t('searchEmpty') : t('favEmpty')}</div>`;
+    return;
+  }
+
+  body.innerHTML = entries.map(e => {
+    const sub = [];
+    if (e.dist != null) sub.push(t('away', e.dist));
+    if (e.rate != null) sub.push(`HK$${e.rate}${t('perHour')}`);
+    if (!e.isMeter && e.vacancy !== -1) sub.push(`${e.vacancy}${e.total ? '/' + e.total : ''} ${t('spaces')}`);
+    return `<div class="lst-item" data-id="${e.id}">
+      <span class="lst-dot" style="background:${e.color}"></span>
+      <span class="lst-main">
+        <div class="lst-name">${e.name}</div>
+        <div class="lst-sub">${sub.join(' · ')}</div>
+      </span>
+      <button class="lst-star${favourites.has(e.id) ? ' saved' : ''}" data-fav="${e.id}">${favourites.has(e.id) ? '★' : '☆'}</button>
+    </div>`;
+  }).join('');
+
+  body.querySelectorAll('.lst-item').forEach(el => {
+    el.addEventListener('click', (ev) => {
+      if (ev.target.closest('.lst-star')) return;
+      const entry = entries.find(e => e.id === el.dataset.id);
+      if (entry) flyToAndOpen(entry);
+    });
+  });
+  body.querySelectorAll('.lst-star').forEach(el => {
+    el.addEventListener('click', () => toggleFavourite(el.dataset.fav));
+  });
+}
+
+function flyToAndOpen(entry) {
+  closeListSheet();
+  const targetZoom = entry.isMeter ? Math.max(map.getZoom(), ZOOM_METERS) : Math.max(map.getZoom(), ZOOM_START - 1);
+  map.setView([entry.lat, entry.lng], targetZoom, { animate: true });
+  setTimeout(() => {
+    render();
+    maybeLoadMore();
+    setTimeout(() => {
+      if (entry.isMeter) {
+        for (const layer of meterLayer.getLayers()) {
+          if (layer._spaceId === entry.id) { layer.openPopup(); break; }
+        }
+      } else {
+        carparkMarkers[entry.id]?.openPopup();
+      }
+    }, 250);
+  }, 400);
+}
+
+function openListSheet() {
+  document.getElementById('list-sheet').classList.add('open');
+  document.getElementById('list-sheet-scrim').classList.add('open');
+  renderListSheet();
+}
+function closeListSheet() {
+  document.getElementById('list-sheet').classList.remove('open');
+  document.getElementById('list-sheet-scrim').classList.remove('open');
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -1097,6 +1658,7 @@ function setupControls() {
     // Re-fetch info in new language (names change)
     loadedBounds = null;
     loadForViewport();
+    loadPrivateCarparks(); // re-merge with names in the new language
   });
 
   document.getElementById('locate-btn').addEventListener('click', () => {
@@ -1115,6 +1677,38 @@ function setupControls() {
       { enableHighAccuracy: true, timeout: 10000 }
     );
   });
+
+  // Search
+  document.getElementById('search-btn').addEventListener('click', openSearch);
+  document.getElementById('search-close').addEventListener('click', closeSearch);
+  document.getElementById('search-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'search-overlay') closeSearch();
+  });
+  document.getElementById('search-input').addEventListener('input', (e) => {
+    clearTimeout(searchDebounce);
+    const q = e.target.value;
+    searchDebounce = setTimeout(() => runSearch(q), 350);
+  });
+
+  // EV filter
+  document.getElementById('ev-btn').addEventListener('click', () => {
+    evOnly = !evOnly;
+    document.getElementById('ev-btn').classList.toggle('active', evOnly);
+    render();
+  });
+
+  // List / favourites sheet
+  document.getElementById('list-btn').addEventListener('click', openListSheet);
+  document.getElementById('list-sheet-close').addEventListener('click', closeListSheet);
+  document.getElementById('list-sheet-scrim').addEventListener('click', closeListSheet);
+  document.querySelectorAll('.lst-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lst-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      listSheetTab = btn.dataset.tab;
+      renderListSheet();
+    });
+  });
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -1122,7 +1716,12 @@ function setupControls() {
 // ═══════════════════════════════════════════════════════════════
 async function boot() {
   applyLang();
+  loadFavourites();
   setLoadingMsg(t('loadingLoc'));
+
+  // Non-blocking: PH calendar + private-lot seed data merge in whenever they arrive
+  loadHolidays();
+  loadPrivateCarparks();
 
   // Determine start position: try geolocation first (non-blocking)
   const locPromise = new Promise(resolve => {
@@ -1155,9 +1754,9 @@ async function boot() {
   refreshTimer = setInterval(refreshVacancy, REFRESH_MS);
 }
 
-// Service worker (PWA)
+// Service worker (PWA) — relative path so it resolves under a GitHub Pages subpath
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(() => {});
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
 window.addEventListener('DOMContentLoaded', boot);

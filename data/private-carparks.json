@@ -1,0 +1,81 @@
+[
+  {
+    "_comment": "SEED / EXAMPLE DATA. verified:false entries have not been checked against an on-site tariff board and MUST be confirmed before being trusted. Add real lots via the same schema — see README 'Private car park data' section. weekdays accepts MON..SUN plus 'PH' (Hong Kong general holiday, see data/holidays.json); a lot without a 'PH' band falls back to its SAT/SUN band on public holidays.",
+    "park_Id": "pv-example-001",
+    "name": { "zh": "示例：中環某商廈停車場", "en": "Example: Central Commercial Building Car Park" },
+    "displayAddress": { "zh": "中環雲咸街（示例地址）", "en": "Wyndham Street, Central (example address)" },
+    "latitude": 22.2810,
+    "longitude": 114.1550,
+    "isPrivate": true,
+    "verified": false,
+    "source": "placeholder — needs on-site tariff verification",
+    "lastVerified": null,
+    "facilities": ["disabilities"],
+    "heightLimits": [{ "height": 1.9 }],
+    "privateCar": {
+      "hourlyCharges": [
+        { "weekdays": ["MON","TUE","WED","THU","FRI"], "periodStart": "07:00", "periodEnd": "19:00", "price": 35 },
+        { "weekdays": ["MON","TUE","WED","THU","FRI"], "periodStart": "19:00", "periodEnd": "07:00", "price": 20 },
+        { "weekdays": ["SAT","SUN"], "periodStart": "00:00", "periodEnd": "00:00", "price": 30 },
+        { "weekdays": ["PH"], "periodStart": "00:00", "periodEnd": "00:00", "price": 30 }
+      ]
+    }
+  },
+  {
+    "park_Id": "pv-example-002",
+    "name": { "zh": "示例：銅鑼灣商場停車場", "en": "Example: Causeway Bay Mall Car Park" },
+    "displayAddress": { "zh": "銅鑼灣（示例地址）", "en": "Causeway Bay (example address)" },
+    "latitude": 22.2800,
+    "longitude": 114.1850,
+    "isPrivate": true,
+    "verified": false,
+    "source": "placeholder — needs on-site tariff verification",
+    "lastVerified": null,
+    "facilities": ["evCharger"],
+    "heightLimits": [{ "height": 2.0 }],
+    "privateCar": {
+      "hourlyCharges": [
+        { "weekdays": ["MON","TUE","WED","THU","FRI"], "periodStart": "00:00", "periodEnd": "00:00", "price": 25 },
+        { "weekdays": ["SAT","SUN","PH"], "periodStart": "00:00", "periodEnd": "00:00", "price": 32 }
+      ]
+    }
+  },
+  {
+    "park_Id": "pv-example-003",
+    "name": { "zh": "示例：旺角住宅停車場", "en": "Example: Mong Kok Residential Car Park" },
+    "displayAddress": { "zh": "旺角（示例地址）", "en": "Mong Kok (example address)" },
+    "latitude": 22.3190,
+    "longitude": 114.1694,
+    "isPrivate": true,
+    "verified": false,
+    "source": "placeholder — needs on-site tariff verification",
+    "lastVerified": null,
+    "facilities": [],
+    "heightLimits": [{ "height": 1.85 }],
+    "privateCar": {
+      "hourlyCharges": [
+        { "weekdays": ["MON","TUE","WED","THU","FRI","SAT","SUN","PH"], "periodStart": "00:00", "periodEnd": "00:00", "price": 18 }
+      ]
+    }
+  },
+  {
+    "park_Id": "pv-example-004",
+    "name": { "zh": "示例：尖沙咀酒店停車場", "en": "Example: Tsim Sha Tsui Hotel Car Park" },
+    "displayAddress": { "zh": "尖沙咀（示例地址）", "en": "Tsim Sha Tsui (example address)" },
+    "latitude": 22.2970,
+    "longitude": 114.1720,
+    "isPrivate": true,
+    "verified": false,
+    "source": "placeholder — needs on-site tariff verification",
+    "lastVerified": null,
+    "facilities": ["disabilities","evCharger"],
+    "heightLimits": [{ "height": 2.1 }],
+    "privateCar": {
+      "hourlyCharges": [
+        { "weekdays": ["MON","TUE","WED","THU","FRI"], "periodStart": "08:00", "periodEnd": "22:00", "price": 40 },
+        { "weekdays": ["MON","TUE","WED","THU","FRI"], "periodStart": "22:00", "periodEnd": "08:00", "price": 22 },
+        { "weekdays": ["SAT","SUN","PH"], "periodStart": "00:00", "periodEnd": "00:00", "price": 45 }
+      ]
+    }
+  }
+]

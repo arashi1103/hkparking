@@ -8,8 +8,13 @@
 
 - **⚡ Real-Time Vacancy Tracking:** Instant updates on available parking spaces across major car parks in Hong Kong.
 - **📱 Progressive Web App (PWA):** Installable directly onto your iOS or Android home screen with a app-like native feel, thanks to service worker caching and a modern web manifest.
-- **📴 Offline Capability:** Cached resources ensure the shell of the app loads instantly, even when transitioning through low-connectivity zones like tunnels or underground structures.
+- **📴 Offline Capability:** Cached resources ensure the shell of the app loads instantly, even when transitioning through low-connectivity zones like tunnels or underground structures. If a live fetch fails, the last successfully loaded data is shown from `localStorage`, clearly labelled as stale.
 - **🔋 Performance Optimized:** Built using clean, lightweight architecture to minimize data consumption and maximize loading speeds on the move.
+- **🔎 Destination search:** Free-text search (HK GeoData Address Lookup Service) to jump straight to an address before you're on the road.
+- **📋 List view:** A distance/price-sorted list of nearby car parks, plus a "Saved" tab for favourites (persisted locally).
+- **🔌 EV filter:** One-tap toggle to show only lots with an EV charger.
+- **🧭 Multi-app directions:** Popups link out to Google Maps, Apple Maps, Waze, or Amap — whichever the driver has installed.
+- **🅿️ Private car park pricing:** Lots not covered by the government feed (mainly private buildings) can be added with weekday/weekend/public-holiday tariffs — see below.
 
 ---
 
@@ -73,7 +78,18 @@ To run this project locally, all you need is a local development server.
 ---
 
 ## 🗺️ Data Source & Open Data Roadmap
-The app is built around the integration of real-time public sector data. Future extensions aim to pull dynamically from the **Hong Kong DATA.GOV.HK** OpenAPI facility to expand real-time vacancy tracking coverage across all public and participating private car parks in the territory.
+The app is built around the integration of real-time public sector data (car park vacancy, parking meter occupancy, address lookup — all from **data.gov.hk** / **DATA.GOV.HK** / HK GeoData). Attribution is shown in the map's attribution control.
+
+### Private car park data
+Government feeds don't cover most private car parks (mall/building operators). `data/private-carparks.json` lets you add those lots manually, using the same pricing-band shape the government API already uses — the app's existing `currentRate()` logic just works with them:
+
+- Each lot needs `park_Id`, `name`/`displayAddress` (`{zh, en}`), `latitude`/`longitude`, and a `privateCar.hourlyCharges` array of `{ weekdays, periodStart, periodEnd, price }` bands.
+- `weekdays` accepts `MON`..`SUN` plus `PH` (Hong Kong general holiday — see `data/holidays.json`, which needs a yearly refresh from [gov.hk](https://www.gov.hk/en/about/abouthk/holiday/)). A lot without a `PH` band simply falls back to its `SAT`/`SUN` band on public holidays.
+- Set `verified: false` (and a `source` note) until the tariff has been checked against an on-site sign or the operator's own listing — the app shows an "unverified" warning on unverified lots so drivers know to double-check before relying on it.
+- The lots shipped in the repo today are **placeholder examples** (`verified: false`) meant to demonstrate the schema, not real tariffs — replace them with verified data before relying on this feature.
+- To crowdsource entries from a spreadsheet: export a Google Sheet to CSV with the columns documented at the top of `scripts/csv-to-json.js`, then run `node scripts/csv-to-json.js in.csv data/private-carparks.json`.
+
+Lots with no live vacancy feed render as a dashed ring showing the current rate instead of a vacancy count, so "no data" and "definitely full" aren't visually confused.
 
 ---
 
